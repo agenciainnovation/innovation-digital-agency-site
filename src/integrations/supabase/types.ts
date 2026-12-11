@@ -28,6 +28,7 @@ export type Database = {
           utm_source: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
