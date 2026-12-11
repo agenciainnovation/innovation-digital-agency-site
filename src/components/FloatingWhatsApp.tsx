@@ -2,21 +2,17 @@ import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/data/siteData";
 import { trackEvent } from "@/lib/tracking";
 
-const FloatingWhatsApp = () => {
-  const handleWhatsAppClick = () => {
-    trackEvent("click_whatsapp", { location: "floating_button" });
-    window.open(whatsappLink, "_blank", "noopener,noreferrer");
-  };
-
-  return (
-    <button
-      onClick={handleWhatsAppClick}
-      className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-[#25D366] hover:bg-[#1fb857] rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
-      aria-label="Falar no WhatsApp"
-    >
-      <MessageCircle className="w-8 h-8 text-white" />
-    </button>
-  );
-};
+const FloatingWhatsApp = () => (
+  <a
+    href={whatsappLink}
+    target="_blank"
+    rel="noopener noreferrer"
+    onClick={() => trackEvent("click_whatsapp", { location: "floating_button" })}
+    className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-primary bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 sm:bottom-8 sm:right-8"
+    aria-label="Conversar com a Innovation pelo WhatsApp"
+  >
+    <MessageCircle className="h-6 w-6" />
+  </a>
+);
 
 export default FloatingWhatsApp;

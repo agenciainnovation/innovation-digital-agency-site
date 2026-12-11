@@ -17,42 +17,63 @@ export type Database = {
       leads: {
         Row: {
           company: string | null
+          consent_at: string | null
           created_at: string
           email: string
           id: string
+          investment: string | null
           message: string
           name: string
+          objective: string | null
+          role: string | null
           service: string | null
+          solutions: string[] | null
+          source: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
+          website: string | null
           whatsapp: string | null
         }
         ComputedFields: never
         Insert: {
           company?: string | null
+          consent_at?: string | null
           created_at?: string
           email: string
           id?: string
+          investment?: string | null
           message: string
           name: string
+          objective?: string | null
+          role?: string | null
           service?: string | null
+          solutions?: string[] | null
+          source?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
+          website?: string | null
           whatsapp?: string | null
         }
         Update: {
           company?: string | null
+          consent_at?: string | null
           created_at?: string
           email?: string
           id?: string
+          investment?: string | null
           message?: string
           name?: string
+          objective?: string | null
+          role?: string | null
           service?: string | null
+          solutions?: string[] | null
+          source?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
+          website?: string | null
           whatsapp?: string | null
         }
         Relationships: []

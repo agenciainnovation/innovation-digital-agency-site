@@ -1,110 +1,137 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { siteConfig } from "@/data/siteData";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { publishedProjects, siteConfig, socials } from "@/data/siteData";
 import { trackEvent } from "@/lib/tracking";
-
-const navLinks = [
-  { id: "servicos", label: "Serviços" },
-  { id: "diferenciais", label: "Diferenciais" },
-  { id: "depoimentos", label: "Depoimentos" },
-  { id: "faq", label: "FAQ" },
-  { id: "contato", label: "Contato" },
-];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const firstMobileLink = useRef<HTMLAnchorElement>(null);
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const navLinks = [
+    { to: "/", label: "Home" },
+    { to: "/solucoes", label: "Soluções" },
+    ...(publishedProjects.length > 0 ? [{ to: "/projetos", label: "Projetos" }] : []),
+    { to: "/sobre", label: "A Innovation" },
+    { to: "/insights", label: "Insights" },
+    { to: "/contato", label: "Contato" },
+  ];
+
+  useEffect(() => {
     setIsMenuOpen(false);
-  };
+  }, [pathname]);
 
-  const handleCta = () => {
-    trackEvent("click_cta_hero", { location: "header" });
-    scrollToSection("contato");
-  };
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    if (isMenuOpen) firstMobileLink.current?.focus();
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <button
-            onClick={() => scrollToSection("home")}
-            className="flex items-center gap-3"
-            aria-label="Ir para o início"
-          >
-            <img
-              src={siteConfig.logo}
-              alt="Agência Innovation"
-              className="w-10 h-10"
-            />
-            <span className="text-primary font-bold font-display text-base">
-              Agência Innovation
-            </span>
-          </button>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="editorial-container flex h-20 items-center justify-between gap-6 lg:h-24">
+        <Link to="/" className="flex min-h-11 items-center gap-3" aria-label="Innovation — página inicial">
+          <img src={siteConfig.logo} alt="" className="h-9 w-9 object-contain lg:h-10 lg:w-10" />
+          <span className="font-display text-sm font-bold uppercase tracking-[0.14em] text-foreground">
+            Innovation<span className="text-primary">.</span>
+          </span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Navegação principal">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className="text-muted-foreground hover:text-primary transition-colors duration-300 font-medium min-h-[44px]"
-              >
-                {link.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Button
-              onClick={handleCta}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 rounded-full transition-all duration-300 hover:scale-105 glow-yellow-sm min-h-[44px]"
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Navegação principal">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                `relative flex min-h-11 items-center text-sm font-medium transition-colors ${
+                  isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`
+              }
             >
-              Fale com um especialista
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-foreground p-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
-            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-4 py-4 border-t border-border">
-            <nav className="flex flex-col gap-2" aria-label="Navegação móvel">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-300 font-medium text-left py-3 min-h-[44px]"
-                >
+              {({ isActive }) => (
+                <>
                   {link.label}
-                </button>
-              ))}
-              <Button
-                onClick={handleCta}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6 rounded-full transition-all duration-300 w-full mt-4 min-h-[44px]"
-              >
-                Fale com um especialista
-              </Button>
-            </nav>
-          </div>
-        )}
+                  {isActive && <span className="absolute bottom-1 left-0 h-px w-full bg-primary" />}
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <Link
+          to="/briefing"
+          onClick={() => trackEvent("click_cta", { location: "header" })}
+          className="hidden min-h-11 items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85 xl:inline-flex"
+        >
+          Vamos conversar <ArrowUpRight className="h-4 w-4" />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="inline-flex h-11 w-11 items-center justify-center text-foreground xl:hidden"
+          aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
+
+      {isMenuOpen && (
+        <div id="mobile-navigation" className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-background lg:top-24 xl:hidden">
+          <nav className="editorial-container flex min-h-full flex-col py-8" aria-label="Navegação móvel">
+            <div className="flex-1">
+              {navLinks.map((link, index) => (
+                <NavLink
+                  key={link.to}
+                  ref={index === 0 ? firstMobileLink : undefined}
+                  to={link.to}
+                  end={link.to === "/"}
+                  className={({ isActive }) =>
+                    `group flex items-center justify-between border-b border-border py-5 font-display text-3xl font-medium sm:text-4xl ${
+                      isActive ? "text-primary" : "text-foreground"
+                    }`
+                  }
+                >
+                  <span>{link.label}</span>
+                  <span className="font-sans text-xs text-muted-foreground">0{index + 1}</span>
+                </NavLink>
+              ))}
+            </div>
+
+            <Link
+              to="/briefing"
+              onClick={() => trackEvent("click_cta", { location: "mobile_menu" })}
+              className="mt-8 inline-flex min-h-14 items-center justify-between bg-primary px-6 font-semibold text-primary-foreground"
+            >
+              Vamos conversar <ArrowUpRight className="h-5 w-5" />
+            </Link>
+
+            <div className="mt-8 flex items-center justify-between">
+              <span className="eyebrow text-muted-foreground">Beyond Marketing</span>
+              <div className="flex gap-2">
+                <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center border border-border">
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex h-11 w-11 items-center justify-center border border-border">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 };

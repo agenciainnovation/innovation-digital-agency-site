@@ -8,6 +8,13 @@
       "when": 1793491273170,
       "tag": "0000_create_leads_and_newsletter_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797031712942,
+      "tag": "0001_extend_leads_for_commercial_briefing",
+      "breakpoints": true
     }
   ]
 }

@@ -2,76 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design System — Agência Innovation */
-
 @layer base {
   :root {
-    /* #0F0F10 — fundo principal */
-    --background: 240 3% 6%;
-    /* #FFFFFF — texto principal */
+    --background: 0 0% 0%;
     --foreground: 0 0% 100%;
-
-    /* #1A1A1C — superfícies */
-    --card: 240 4% 11%;
+    --card: 0 0% 7%;
     --card-foreground: 0 0% 100%;
-
-    --popover: 240 4% 11%;
+    --popover: 0 0% 7%;
     --popover-foreground: 0 0% 100%;
-
-    /* #FFE600 — amarelo da marca */
-    --primary: 55 100% 50%;
-    --primary-foreground: 240 3% 6%;
-
-    --secondary: 240 4% 11%;
+    --primary: 57 98% 56%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 14%;
     --secondary-foreground: 0 0% 100%;
-
-    --muted: 240 4% 11%;
-    /* #D4D4D8 — texto secundário (contraste AA) */
-    --muted-foreground: 240 5% 84%;
-
-    --accent: 55 100% 50%;
-    --accent-foreground: 240 3% 6%;
-
-    --destructive: 0 84% 60%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 57 98% 56%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 240 4% 18%;
-    --input: 240 4% 18%;
-    --ring: 55 100% 50%;
-
-    --radius: 1rem;
-
-    /* Seções claras: #F7F7F5 */
-    --light-section: 60 9% 96%;
-
-    /* Cores da marca */
-    --innovation-yellow: 55 100% 50%; /* #FFE600 */
-    --innovation-gray: 240 4% 11%; /* #1A1A1C */
-    --innovation-black: 240 3% 6%; /* #0F0F10 */
+    --success: 57 98% 56%;
+    --success-foreground: 0 0% 0%;
+    --border: 0 0% 20%;
+    --input: 0 0% 24%;
+    --ring: 57 98% 56%;
+    --radius: 0.75rem;
+    --light-section: 0 0% 96%;
+    --light-foreground: 0 0% 7%;
+    --innovation-yellow: 57 98% 56%;
+    --innovation-gray: 0 0% 14%;
+    --innovation-black: 0 0% 0%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    background: hsl(var(--background));
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+    letter-spacing: -0.035em;
   }
 
-  html {
-    scroll-behavior: smooth;
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 
-  /* Foco visível para acessibilidade */
   :focus-visible {
     outline: 2px solid hsl(var(--primary));
-    outline-offset: 2px;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .editorial-grid {
+    @apply grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-x-4 md:gap-x-6;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .display-xl {
+    font-size: clamp(2.75rem, 7.3vw, 7.75rem);
+    line-height: 0.96;
+  }
+
+  .display-lg {
+    font-size: clamp(2.35rem, 5.2vw, 5.5rem);
+    line-height: 1;
+  }
+
+  .display-md {
+    font-size: clamp(2rem, 3.8vw, 3.75rem);
+    line-height: 1.06;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-8 transition-colors hover:text-primary;
   }
 }
 
@@ -80,76 +102,51 @@
     text-wrap: balance;
   }
 
-  /* Brilho amarelo sutil */
-  .glow-yellow {
-    box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.35);
+  .writing-vertical {
+    writing-mode: vertical-rl;
   }
 
-  .glow-yellow-sm {
-    box-shadow: 0 0 24px -8px hsl(var(--primary) / 0.3);
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
   }
 }
 
-/* Animações */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-.animate-pulse-slow {
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+  animation: fadeInUp 0.6s ease-out both;
 }
 
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 35s linear infinite;
 }
 
-/* Respeitar prefers-reduced-motion */
+.animate-orbit {
+  animation: orbit 30s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
