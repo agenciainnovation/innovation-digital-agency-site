@@ -1,86 +1,25 @@
-import {
-  TrendingUp,
-  Users,
-  Palette,
-  Globe,
-  Search,
-  Target,
-  ArrowRight,
-  LucideIcon,
-} from "lucide-react";
-import { services } from "@/data/siteData";
-import FadeUp from "@/components/FadeUp";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { solutions } from "@/data/siteData";
 
-const iconMap: Record<string, LucideIcon> = {
-  TrendingUp,
-  Users,
-  Palette,
-  Globe,
-  Search,
-  Target,
-};
-
-const ServicesSection = () => {
-  const scrollToContactWithService = (serviceTitle: string) => {
-    // Pré-seleciona o serviço no formulário de contato
-    window.dispatchEvent(
-      new CustomEvent("preselect-service", { detail: serviceTitle })
-    );
-    const element = document.getElementById("contato");
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-  };
-
-  return (
-    <section id="servicos" className="py-24 bg-light-section text-innovation-black">
-      <div className="container mx-auto px-4">
-        <FadeUp className="text-center mb-16">
-          <h2 className="font-bold mb-6" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
-            Nossos <span className="text-innovation-black bg-primary px-3 rounded-lg inline-block">Serviços</span>
-          </h2>
-          <p className="text-lg text-innovation-black/70 max-w-3xl mx-auto">
-            Soluções completas de marketing digital para o crescimento da sua empresa.
-          </p>
-        </FadeUp>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => {
-            const IconComponent = iconMap[service.icon];
-            return (
-              <FadeUp key={service.id} delay={0.08 * index}>
-                <div className="group h-full p-8 rounded-2xl bg-white border border-innovation-black/10 hover:border-primary hover:shadow-xl transition-all duration-300 flex flex-col">
-                  <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                    <IconComponent className="w-7 h-7 text-innovation-black" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 font-display">
-                    {service.title}
-                  </h3>
-                  <p className="text-innovation-black/70 leading-relaxed mb-6 flex-1">
-                    {service.description}
-                  </p>
-                  <button
-                    onClick={() => scrollToContactWithService(service.title)}
-                    className="inline-flex items-center gap-2 text-innovation-black font-semibold hover:gap-3 transition-all duration-300 min-h-[44px] self-start"
-                    aria-label={`Quero o serviço ${service.title}`}
-                  >
-                    Quero este serviço
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </FadeUp>
-            );
-          })}
-        </div>
-
-        <FadeUp delay={0.3} className="text-center mt-14">
-          <div className="inline-flex items-center bg-innovation-black rounded-full py-4 px-8">
-            <span className="text-primary font-medium">
-              Personalizamos cada estratégia para as necessidades do seu negócio
-            </span>
-          </div>
-        </FadeUp>
+const ServicesSection = () => (
+  <section id="servicos" className="bg-light-section py-20 text-light-foreground lg:py-28">
+    <div className="editorial-container">
+      <div className="mb-12 grid gap-6 lg:grid-cols-12">
+        <p className="eyebrow lg:col-span-3">01 / Our expertise</p>
+        <div className="lg:col-span-9"><h2 className="display-md max-w-4xl font-medium">Tudo o que sua marca precisa para ir além.</h2><p className="mt-6 max-w-2xl leading-relaxed text-light-foreground/65">Integramos diferentes competências para desenvolver soluções que acompanham os desafios e as oportunidades de cada negócio.</p></div>
       </div>
-    </section>
-  );
-};
-
+      <div className="border-t border-light-foreground/25">
+        {solutions.map((solution) => (
+          <Link key={solution.slug} to={`/solucoes/${solution.slug}`} className="group grid items-start gap-4 border-b border-light-foreground/25 py-8 transition-colors hover:bg-primary md:grid-cols-12 md:items-center md:gap-6 lg:py-10">
+            <span className="text-sm text-light-foreground/60 md:col-span-1">{solution.number}</span>
+            <h3 className="font-display text-2xl font-medium md:col-span-6 lg:text-3xl">{solution.territory}</h3>
+            <p className="max-w-sm text-sm leading-relaxed text-light-foreground/65 md:col-span-4">{solution.description}</p>
+            <ArrowUpRight className="h-6 w-6 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 md:col-span-1 md:justify-self-end" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 export default ServicesSection;

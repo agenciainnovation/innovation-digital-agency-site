@@ -80,7 +80,7 @@ export const solutions: Solution[] = [
       "Diferenciação construída a partir da essência da marca.",
       "Uma base sólida para campanhas, conteúdo e canais digitais.",
     ],
-    services: ["Branding", "Identidade visual", "Posicionamento"],
+    services: ["Branding", "Rebranding", "Identidade visual", "Direção criativa", "Design gráfico", "Posicionamento", "Comunicação visual"],
     faq: [
       {
         question: "Branding é apenas criar uma logomarca?",
@@ -114,6 +114,7 @@ export const solutions: Solution[] = [
       "Social media",
       "Planejamento editorial",
       "Produção de conteúdo",
+      "Copywriting", "Storytelling", "Produção audiovisual", "Vídeos e podcasts",
       "Campanhas digitais",
     ],
     faq: [
@@ -149,6 +150,7 @@ export const solutions: Solution[] = [
       "Tráfego pago",
       "Google Ads",
       "Meta Ads",
+      "LinkedIn Ads", "Funis de conversão", "Inteligência de mercado",
       "SEO",
       "Geração de leads",
       "Consultoria estratégica",
@@ -182,7 +184,7 @@ export const solutions: Solution[] = [
       "Conteúdo, design e desenvolvimento conectados desde o início.",
       "Estrutura preparada para medição e evolução.",
     ],
-    services: ["Desenvolvimento de sites", "Landing pages", "UX/UI Design"],
+    services: ["Desenvolvimento de sites", "Landing pages", "E-commerce", "UX/UI Design", "Automação", "Integrações", "Soluções digitais"],
     faq: [
       {
         question: "Todo projeto inclui uma landing page?",
@@ -334,8 +336,8 @@ export const briefingSolutions = [
   "Branding e identidade visual",
   "Social media e conteúdo",
   "Tráfego pago e performance",
-  "Sites e landing pages",
-  "SEO",
+  "Sites e e-commerce",
+  "Automação e tecnologia",
   "Consultoria estratégica",
   "Ainda não sei",
 ];
