@@ -1,0 +1,12 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { scanDimensions } from "../data/businessScan";
+import { calculateScan, getMaturityLevel } from "./businessScan";
+const fill=(value:number)=>Object.fromEntries(scanDimensions.flatMap(d=>d.questions.map(q=>[`${d.id}.${q.id}`,value])));
+test("Business Scan covers seven dimensions and fourteen questions",()=>{assert.equal(scanDimensions.length,7);assert.equal(scanDimensions.flatMap(d=>d.questions).length,14);});
+test("all absent practices score zero",()=>{const r=calculateScan(fill(0));assert.equal(r.overall,0);assert.equal(r.level,"Inicial");});
+test("all consistent practices score 100",()=>{const r=calculateScan(fill(2));assert.equal(r.overall,100);assert.ok(r.dimensions.every(d=>d.score===100));});
+test("partial practices score 50 with equal weights",()=>{assert.equal(calculateScan(fill(1)).overall,50);});
+test("maturity boundaries are explicit",()=>{assert.deepEqual([0,19,20,39,40,59,60,79,80,100].map(getMaturityLevel),["Inicial","Inicial","Em desenvolvimento","Em desenvolvimento","Intermediário","Intermediário","Avançado","Avançado","Alta maturidade","Alta maturidade"]);});
+test("seven dimensions contribute equally",()=>{const answers=fill(0);for(const q of scanDimensions[0].questions) answers[`${scanDimensions[0].id}.${q.id}`]=2;assert.equal(calculateScan(answers).overall,14);});
+test("values outside the permitted answer range never exceed 0 to 100",()=>{assert.equal(calculateScan(fill(100)).overall,100);assert.equal(calculateScan(fill(-10)).overall,0);});

@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://innovation-digital-agency-site.lovable.app/</loc>
-  </url>
-  <url>
-    <loc>https://innovation-digital-agency-site.lovable.app/privacidade</loc>
-  </url>
-  <url>
-    <loc>https://innovation-digital-agency-site.lovable.app/termos</loc>
-  </url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/solucoes</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/solucoes/branding</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/solucoes/marketing-digital</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/solucoes/growth-performance</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/solucoes/tecnologia</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/sobre</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/contato</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/briefing</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/diagnostico</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/insights</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/insights/marca-preparada-proxima-fase</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/insights/trafego-pago-nao-e-suficiente</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/insights/inteligencia-artificial-marketing</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/insights/site-vitrine-ou-ferramenta-de-vendas</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/privacidade</loc></url>
+  <url><loc>https://innovation-digital-agency-site.lovable.app/termos</loc></url>
 </urlset>

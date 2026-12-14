@@ -1,0 +1,13 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { briefingSchema, contactSchema, emptyBriefing, createLeadPayload } from "./leadForms";
+import { investmentOptions, solutions, publishedProjects } from "../data/siteData";
+const valid={...emptyBriefing,name:"Pessoa Teste",company:"Empresa Teste",email:"teste@example.com",whatsapp:"11999999999",solutions:["Branding e identidade visual"],objective:"Fortalecer minha marca",investment:"Preciso de orientação",lgpd:true};
+test("contact requires consent",()=>assert.equal(contactSchema.safeParse({...valid,message:"Quero conversar",lgpd:false}).success,false));
+test("briefing requires at least one solution",()=>assert.equal(briefingSchema.safeParse({...valid,solutions:[]}).success,false));
+test("briefing rejects invalid email",()=>assert.equal(briefingSchema.safeParse({...valid,email:"inválido"}).success,false));
+test("briefing accepts a complete real submission",()=>assert.equal(briefingSchema.safeParse(valid).success,true));
+test("investment choices do not publish monetary amounts",()=>assert.deepEqual(investmentOptions,["Preciso de orientação","Prefiro conversar sobre investimento"]));
+test("the confirmed full scope includes e-commerce, automation, audiovisual and LinkedIn Ads",()=>{const all=solutions.flatMap(s=>s.services);for(const service of ["E-commerce","Automação","Produção audiovisual","LinkedIn Ads"])assert.ok(all.includes(service));});
+test("unverified projects are never exposed as published",()=>assert.equal(publishedProjects.some(p=>!p.authorized||p.status!=="published"),false));
+test("lead payload contains source and a real consent timestamp",()=>{const p=createLeadPayload({...valid,service:"Branding",message:"Contato"},"briefing");assert.equal(p.source,"briefing");assert.equal(p.service,"Branding");assert.ok(Number.isFinite(Date.parse(p.consent_at)));});

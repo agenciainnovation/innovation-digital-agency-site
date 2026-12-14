@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Instagram, Linkedin, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -76,7 +77,7 @@ const Header = () => {
           Vamos conversar <ArrowUpRight className="h-4 w-4" />
         </Link>
 
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
           className="inline-flex h-11 w-11 items-center justify-center text-foreground xl:hidden"
@@ -85,12 +86,12 @@ const Header = () => {
           aria-controls="mobile-navigation"
         >
           {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </Button>
       </div>
 
       {isMenuOpen && (
-        <div id="mobile-navigation" className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-background lg:top-24 xl:hidden">
-          <nav className="editorial-container flex min-h-full flex-col py-8" aria-label="Navegação móvel">
+        <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Menu de navegação" onKeyDown={(event) => { if (event.key !== "Tab") return; const items = event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"); const first = items[0]; const last = items[items.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } }} className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-background lg:top-24 xl:hidden">
+          <Button variant="ghost" className="absolute right-5 top-4 h-11 w-11" onClick={() => setIsMenuOpen(false)} aria-label="Fechar navegação"><X className="h-5 w-5" /></Button><nav className="editorial-container flex min-h-full flex-col py-8" aria-label="Navegação móvel">
             <div className="flex-1">
               {navLinks.map((link, index) => (
                 <NavLink

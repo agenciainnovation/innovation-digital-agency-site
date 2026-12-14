@@ -26,7 +26,7 @@ export const getMaturityLevel = (score: number): string => {
 export const calculateScan = (answers: ScanAnswers): ScanResult => {
   const dimensions = scanDimensions.map((dimension) => {
     const total = dimension.questions.reduce(
-      (sum, question) => sum + (answers[`${dimension.id}.${question.id}`] ?? 0),
+      (sum, question) => sum + Math.max(0, Math.min(2, answers[`${dimension.id}.${question.id}`] ?? 0)),
       0,
     );
     const max = dimension.questions.length * 2;

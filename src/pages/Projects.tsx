@@ -1,0 +1,12 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { publishedProjects } from "@/data/siteData";
+import { Button } from "@/components/ui/button";
+import PageMeta from "@/components/PageMeta";
+import FinalCta from "@/components/FinalCta";
+const Projects=()=>{
+ const [filter,setFilter]=useState("Todos");const filtered=publishedProjects.filter(project=>filter==="Todos"||project.segment===filter);
+ return <><PageMeta title="Projetos" description="Projetos que traduzem nossa forma de pensar, criar e transformar." path="/projetos" noindex={!publishedProjects.length} /><section className="editorial-container py-16 lg:py-24"><p className="eyebrow mb-8 text-primary">Innovation / Selected work</p><h1 className="display-lg max-w-5xl font-medium">Grandes ideias.<br />Novas possibilidades.</h1>{publishedProjects.length?<><p className="mt-8 max-w-2xl text-lg text-muted-foreground">Projetos que traduzem nossa forma de pensar, criar e transformar.</p><div className="mt-10 flex flex-wrap gap-3">{["Todos","Tecnologia","Corporativo","Imobiliário","Beleza"].map(item=><Button key={item} onClick={()=>setFilter(item)} variant={item===filter?"default":"outline"} className="min-h-11 rounded-none">{item}</Button>)}</div><div className="mt-12 grid gap-10 md:grid-cols-2">{filtered.map((project,index)=><Link key={project.slug} to={`/projetos/${project.slug}`} className={`group ${index===0?"md:col-span-2":""}`}><div className="aspect-[16/10] overflow-hidden bg-card"><img src={project.heroImage} alt={project.client} loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" /></div><div className="mt-5 flex justify-between gap-6"><div><p className="eyebrow text-muted-foreground">{project.category}</p><h2 className="mt-3 text-3xl">{project.client}</h2><p className="mt-3 text-muted-foreground">{project.title}</p></div><ArrowUpRight className="h-6 w-6" /></div></Link>)}</div>{!filtered.length&&<p role="status" className="mt-12 text-muted-foreground">Nenhum projeto publicado neste segmento.</p>}</>:<div className="mt-12 border-t border-border pt-8"><p className="max-w-xl text-lg text-muted-foreground">Nosso portfólio está em curadoria. Vamos conversar sobre o que podemos construir para a sua marca?</p><Link to="/briefing" className="text-link mt-6">Iniciar uma conversa <ArrowUpRight className="h-5 w-5" /></Link></div>}</section><FinalCta /></>;
+};
+export default Projects;

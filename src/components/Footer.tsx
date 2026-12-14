@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUp, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -12,6 +13,7 @@ type FormStatus = { type: "success" | "error"; message: string } | null;
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<FormStatus>(null);
+  const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -22,6 +24,7 @@ const Footer = () => {
 
   const handleNewsletter = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (honeypot || submitting) return;
     const parsed = newsletterSchema.safeParse({ email });
     if (!parsed.success) {
       setStatus({ type: "error", message: parsed.error.issues[0].message });
@@ -30,6 +33,7 @@ const Footer = () => {
 
     setSubmitting(true);
     setStatus(null);
+    try {
     const { error } = await supabase.from("newsletter_subscribers").insert({
       email: parsed.data.email,
       ...getUtmParams(),
@@ -42,7 +46,7 @@ const Footer = () => {
       setStatus({ type: "success", message: "Inscrição confirmada. Você receberá as próximas novidades da Innovation." });
       trackEvent("newsletter_signup", { location: "footer" });
     }
-    setSubmitting(false);
+    } catch { setStatus({ type: "error", message: "Não foi possível concluir agora. Tente novamente." }); } finally { setSubmitting(false); }
   };
 
   return (
@@ -114,7 +118,7 @@ const Footer = () => {
             <h2 className="font-display text-lg font-semibold">Ideias para quem pensa além.</h2>
             <p className="mt-2 text-sm text-muted-foreground">Receba os novos Insights da Innovation.</p>
           </div>
-          <form onSubmit={handleNewsletter} noValidate>
+          <form onSubmit={handleNewsletter} noValidate><input name="newsletter_confirm" value={honeypot} onChange={e => setHoneypot(e.target.value)} aria-hidden="true" tabIndex={-1} autoComplete="off" className="hidden" />
             <label htmlFor="footer-newsletter" className="sr-only">Seu e-mail</label>
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
@@ -126,9 +130,9 @@ const Footer = () => {
                 maxLength={255}
                 className="min-h-12 flex-1 border-b border-border bg-transparent px-1 py-3 text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
               />
-              <button disabled={submitting} className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-60">
+              <Button disabled={submitting} className="inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 font-semibold text-primary-foreground disabled:opacity-60">
                 {submitting ? "Enviando…" : "Quero receber"}<ArrowRight className="h-4 w-4" />
-              </button>
+              </Button>
             </div>
             <div aria-live="polite">
               {status && (
@@ -145,9 +149,9 @@ const Footer = () => {
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacidade" className="hover:text-primary">Privacidade</Link>
             <Link to="/termos" className="hover:text-primary">Termos de uso</Link>
-            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex min-h-11 items-center gap-2 hover:text-primary">
+            <Button variant="ghost" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="inline-flex min-h-11 items-center gap-2 hover:text-primary">
               Voltar ao topo <ArrowUp className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

@@ -10,25 +10,25 @@
     --card-foreground: 0 0% 100%;
     --popover: 0 0% 7%;
     --popover-foreground: 0 0% 100%;
-    --primary: 57 98% 56%;
+    --primary: 58.90411 98.20628% 56.27451%;
     --primary-foreground: 0 0% 0%;
     --secondary: 0 0% 14%;
     --secondary-foreground: 0 0% 100%;
     --muted: 0 0% 14%;
     --muted-foreground: 0 0% 70%;
-    --accent: 57 98% 56%;
+    --accent: 58.90411 98.20628% 56.27451%;
     --accent-foreground: 0 0% 0%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --success: 57 98% 56%;
+    --success: 58.90411 98.20628% 56.27451%;
     --success-foreground: 0 0% 0%;
     --border: 0 0% 20%;
     --input: 0 0% 24%;
-    --ring: 57 98% 56%;
+    --ring: 58.90411 98.20628% 56.27451%;
     --radius: 0.75rem;
     --light-section: 0 0% 96%;
     --light-foreground: 0 0% 7%;
-    --innovation-yellow: 57 98% 56%;
+    --innovation-yellow: 58.90411 98.20628% 56.27451%;
     --innovation-gray: 0 0% 14%;
     --innovation-black: 0 0% 0%;
   }
@@ -50,7 +50,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
-    letter-spacing: -0.035em;
+    letter-spacing: 0;
   }
 
   ::selection {
@@ -78,17 +78,17 @@
   }
 
   .display-xl {
-    font-size: clamp(2.75rem, 7.3vw, 7.75rem);
+    font-size: 3rem;
     line-height: 0.96;
   }
 
   .display-lg {
-    font-size: clamp(2.35rem, 5.2vw, 5.5rem);
+    font-size: 2.5rem;
     line-height: 1;
   }
 
   .display-md {
-    font-size: clamp(2rem, 3.8vw, 3.75rem);
+    font-size: 2rem;
     line-height: 1.06;
   }
 
@@ -153,3 +153,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (min-width: 768px) { .display-xl { font-size: 4.5rem; } .display-lg { font-size: 3.75rem; } .display-md { font-size: 2.75rem; } }
+@media (min-width: 1280px) { .display-xl { font-size: 6.5rem; } .display-lg { font-size: 5rem; } .display-md { font-size: 3.5rem; } }
+@media (max-width: 374px) { .display-xl { font-size: 2.25rem; } .display-lg { font-size: 2rem; } .display-md { font-size: 1.75rem; } }

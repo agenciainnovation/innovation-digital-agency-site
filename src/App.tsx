@@ -1,33 +1,25 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import Index from "./pages/Index";
-import Privacidade from "./pages/Privacidade";
-import Termos from "./pages/Termos";
-import NotFound from "./pages/NotFound";
-
-const queryClient = new QueryClient();
-
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/privacidade" element={<Privacidade />} />
-            <Route path="/termos" element={<Termos />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </HelmetProvider>
-);
-
+import SiteLayout from "@/components/SiteLayout";
+import Index from "@/pages/Index";
+const Solutions=lazy(()=>import("@/pages/Solutions"));
+const SolutionDetail=lazy(()=>import("@/pages/SolutionDetail"));
+const About=lazy(()=>import("@/pages/About"));
+const Contact=lazy(()=>import("@/pages/Contact"));
+const Briefing=lazy(()=>import("@/pages/Briefing"));
+const BusinessScan=lazy(()=>import("@/pages/BusinessScan"));
+const Insights=lazy(()=>import("@/pages/Insights"));
+const InsightDetail=lazy(()=>import("@/pages/InsightDetail"));
+const Projects=lazy(()=>import("@/pages/Projects"));
+const ProjectDetail=lazy(()=>import("@/pages/ProjectDetail"));
+const Privacidade=lazy(()=>import("@/pages/Privacidade"));
+const Termos=lazy(()=>import("@/pages/Termos"));
+const NotFound=lazy(()=>import("@/pages/NotFound"));
+const queryClient=new QueryClient();
+const App=()=> <HelmetProvider><QueryClientProvider client={queryClient}><TooltipProvider><Toaster /><Sonner /><BrowserRouter><Suspense fallback={<div role="status" className="editorial-container min-h-[50vh] py-20 text-muted-foreground">Carregando…</div>}><Routes><Route element={<SiteLayout />}><Route path="/" element={<Index />} /><Route path="/solucoes" element={<Solutions />} /><Route path="/solucoes/:slug" element={<SolutionDetail />} /><Route path="/sobre" element={<About />} /><Route path="/contato" element={<Contact />} /><Route path="/briefing" element={<Briefing />} /><Route path="/diagnostico" element={<BusinessScan />} /><Route path="/insights" element={<Insights />} /><Route path="/insights/:slug" element={<InsightDetail />} /><Route path="/projetos" element={<Projects />} /><Route path="/projetos/:slug" element={<ProjectDetail />} /><Route path="/termos-de-uso" element={<Navigate to="/termos" replace />} /><Route path="*" element={<NotFound />} /></Route><Route path="/privacidade" element={<Privacidade />} /><Route path="/termos" element={<Termos />} /></Routes></Suspense></BrowserRouter></TooltipProvider></QueryClientProvider></HelmetProvider>;
 export default App;
