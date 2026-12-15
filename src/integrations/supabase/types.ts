@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       leads: {
         Row: {
+          case_origin: string | null
           company: string | null
           consent_at: string | null
           created_at: string
@@ -29,6 +30,7 @@ export type Database = {
           service: string | null
           solutions: string[] | null
           source: string | null
+          source_page: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
@@ -37,6 +39,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          case_origin?: string | null
           company?: string | null
           consent_at?: string | null
           created_at?: string
@@ -50,6 +53,7 @@ export type Database = {
           service?: string | null
           solutions?: string[] | null
           source?: string | null
+          source_page?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
@@ -57,6 +61,7 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          case_origin?: string | null
           company?: string | null
           consent_at?: string | null
           created_at?: string
@@ -70,6 +75,7 @@ export type Database = {
           service?: string | null
           solutions?: string[] | null
           source?: string | null
+          source_page?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null

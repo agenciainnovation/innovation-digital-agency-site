@@ -2,6 +2,8 @@
 // Projetos, marcas, números e depoimentos só entram aqui após validação.
 
 import { articles } from "./insights";
+import { projectDrafts } from "./projects";
+import { getPublishedProjects, getVerifiedResults } from "@/lib/projects";
 
 export const siteConfig = {
   name: "Agência Innovation",
@@ -384,13 +386,33 @@ export type Project = {
   gallery: { src: string; alt: string }[];
   authorized: boolean;
   status: "draft" | "published";
+  collection: "featured" | "selected";
+  order: number;
+  industry: string;
+  eyebrow: string;
+  introduction: string;
+  closing: string;
+  validation: { scope: boolean; materials: boolean; attribution: boolean };
+  results: { value: string; label: string; verified: boolean; source: string; period: string; comparisonBase: string }[];
+  milestones: { title: string; description: string; verified: boolean }[];
 };
 
 // Nenhum case é publicado sem materiais, escopo e autorização confirmados.
-export const projects: Project[] = [];
-export const publishedProjects = projects.filter(
-  (project) => project.authorized && project.status === "published",
-);
+export const projects: Project[] = projectDrafts;
+export const publishedProjects = getPublishedProjects(projects);
+export const verifiedProjectResults = getVerifiedResults(projects);
+export const portfolioCopy = {
+  eyebrow: "Success stories",
+  headline: "Grandes desafios. Estratégias inteligentes. Transformações reais.",
+  introduction: "Acreditamos que grandes projetos começam com grandes perguntas.",
+  paragraphs: [
+    "Por isso, mergulhamos na realidade de cada negócio para conectar estratégia, criatividade e tecnologia a desafios que exigem mais do que soluções convencionais.",
+    "Da construção de novas marcas à transformação digital de grandes operações. Da geração de oportunidades comerciais à expansão de negócios para novos mercados.",
+    "Cada projeto carrega uma história. Cada estratégia possui um propósito. Cada resultado representa uma nova possibilidade.",
+  ],
+  ctaHeadline: "O próximo grande case pode ser o seu.",
+  ctaDescription: "Vamos conectar estratégia, criatividade e tecnologia ao próximo capítulo do seu negócio?",
+};
 
 export const clientLogos: { name: string; logo: string; authorized: boolean }[] = [];
 export const testimonials: {

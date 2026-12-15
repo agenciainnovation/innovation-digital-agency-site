@@ -15,6 +15,13 @@
       "when": 1797031712942,
       "tag": "0001_extend_leads_for_commercial_briefing",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797341437141,
+      "tag": "0002_record_lead_page_and_case_origin",
+      "breakpoints": true
     }
   ]
 }
