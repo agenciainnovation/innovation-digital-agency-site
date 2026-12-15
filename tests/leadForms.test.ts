@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { briefingSchema, contactSchema, emptyBriefing, createLeadPayload } from "./leadForms";
-import { investmentOptions, solutions, publishedProjects } from "../data/siteData";
+import { briefingSchema, contactSchema, emptyBriefing, createLeadPayload } from "../src/lib/leadForms";
+import { investmentOptions, solutions, publishedProjects } from "../src/data/siteData";
 const valid={...emptyBriefing,name:"Pessoa Teste",company:"Empresa Teste",email:"teste@example.com",whatsapp:"11999999999",solutions:["Branding e identidade visual"],objective:"Fortalecer minha marca",investment:"Preciso de orientação",lgpd:true};
 test("contact requires consent",()=>assert.equal(contactSchema.safeParse({...valid,message:"Quero conversar",lgpd:false}).success,false));
 test("briefing requires at least one solution",()=>assert.equal(briefingSchema.safeParse({...valid,solutions:[]}).success,false));

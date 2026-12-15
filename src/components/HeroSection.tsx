@@ -12,7 +12,7 @@ const HeroSection = () => (
         <span className="hidden text-xs text-muted-foreground sm:block">São Paulo · Brasil</span>
       </div>
       <div className="editorial-grid relative">
-        <div className="relative z-10 col-span-4 md:col-span-6 lg:col-span-9">
+        <div className="relative z-10 col-span-4 min-w-0 md:col-span-6 lg:col-span-9">
           <p className="mb-5 font-display text-base font-medium text-primary">Agência Innovation / Beyond Marketing</p>
           <h1 className="display-xl max-w-6xl font-medium">Transformamos marcas em negócios preparados para o <span className="text-primary">futuro.</span></h1>
         </div>

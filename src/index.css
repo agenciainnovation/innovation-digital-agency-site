@@ -78,7 +78,7 @@
   }
 
   .display-xl {
-    font-size: 3rem;
+    font-size: 2.5rem;
     line-height: 0.96;
   }
 
@@ -157,3 +157,8 @@
 @media (min-width: 768px) { .display-xl { font-size: 4.5rem; } .display-lg { font-size: 3.75rem; } .display-md { font-size: 2.75rem; } }
 @media (min-width: 1280px) { .display-xl { font-size: 6.5rem; } .display-lg { font-size: 5rem; } .display-md { font-size: 3.5rem; } }
 @media (max-width: 374px) { .display-xl { font-size: 2.25rem; } .display-lg { font-size: 2rem; } .display-md { font-size: 1.75rem; } }
+
+progress { appearance: none; border: 0; background: hsl(var(--secondary)); color: hsl(var(--primary)); }
+progress::-webkit-progress-bar { background: hsl(var(--secondary)); }
+progress::-webkit-progress-value { background: hsl(var(--primary)); }
+progress::-moz-progress-bar { background: hsl(var(--primary)); }

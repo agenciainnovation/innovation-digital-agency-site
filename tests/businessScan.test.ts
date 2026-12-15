@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { scanDimensions } from "../data/businessScan";
-import { calculateScan, getMaturityLevel } from "./businessScan";
+import { scanDimensions } from "../src/data/businessScan";
+import { calculateScan, getMaturityLevel } from "../src/lib/businessScan";
 const fill=(value:number)=>Object.fromEntries(scanDimensions.flatMap(d=>d.questions.map(q=>[`${d.id}.${q.id}`,value])));
 test("Business Scan covers seven dimensions and fourteen questions",()=>{assert.equal(scanDimensions.length,7);assert.equal(scanDimensions.flatMap(d=>d.questions).length,14);});
 test("all absent practices score zero",()=>{const r=calculateScan(fill(0));assert.equal(r.overall,0);assert.equal(r.level,"Inicial");});

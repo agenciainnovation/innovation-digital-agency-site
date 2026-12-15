@@ -38,7 +38,7 @@ const Header = () => {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95">
       <div className="editorial-container flex h-20 items-center justify-between gap-6 lg:h-24">
         <Link to="/" className="flex min-h-11 items-center gap-3" aria-label="Innovation — página inicial">
           <img src={siteConfig.logo} alt="" className="h-9 w-9 object-contain lg:h-10 lg:w-10" />
@@ -90,7 +90,7 @@ const Header = () => {
       </div>
 
       {isMenuOpen && (
-        <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Menu de navegação" onKeyDown={(event) => { if (event.key !== "Tab") return; const items = event.currentTarget.querySelectorAll<HTMLAnchorElement>("a"); const first = items[0]; const last = items[items.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } }} className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-background lg:top-24 xl:hidden">
+        <div id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Menu de navegação" onKeyDown={(event) => { if (event.key !== "Tab") return; const items = event.currentTarget.querySelectorAll<HTMLElement>("a,button"); const first = items[0]; const last = items[items.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } }} className="fixed inset-x-0 bottom-0 top-20 z-40 overflow-y-auto bg-background lg:top-24 xl:hidden">
           <Button variant="ghost" className="absolute right-5 top-4 h-11 w-11" onClick={() => setIsMenuOpen(false)} aria-label="Fechar navegação"><X className="h-5 w-5" /></Button><nav className="editorial-container flex min-h-full flex-col py-8" aria-label="Navegação móvel">
             <div className="flex-1">
               {navLinks.map((link, index) => (
