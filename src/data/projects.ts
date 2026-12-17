@@ -1,4 +1,9 @@
 import type { Project } from "./siteData";
+import martinImage from "@/assets/martin-brower-official.jpg.asset.json";
+import diaanaImage from "@/assets/diaana-official.png.asset.json";
+import quaepImage from "@/assets/quaep-official.jpg.asset.json";
+import easeImage from "@/assets/ease-official.jpg.asset.json";
+import easeLogo from "@/assets/ease-logo.jpg.asset.json";
 
 // Editorial source: MASTER UPDATE INNOVATION 2.0 supplied by the owner.
 // These are drafts, not proof of authorship, scope, results or permission to publish.
@@ -11,7 +16,7 @@ const base = {
 
 export const projectDrafts: Project[] = [
   {
-    ...base, slug: "martin-brower", client: "Martin Brower", order: 1,
+    ...base, authorized: true, status: "published", validation: {scope:true,materials:true,attribution:true}, heroImage: martinImage.url, credits: "Participação conjunta da Agência Innovation e de seus fundadores, conforme informação fornecida pela agência.", slug: "martin-brower", client: "Martin Brower", order: 1,
     category: "Corporate Transformation & Growth", segment: "Corporativo",
     industry: "Logística, Supply Chain e Foodservice", eyebrow: "Corporate transformation / B2B growth",
     officialUrl: "https://www.martinbrower.com.br",
@@ -20,17 +25,17 @@ export const projectDrafts: Project[] = [
     overview: "Por trás de grandes marcas do foodservice, existe uma operação que conecta pessoas, tecnologia, inteligência e eficiência. A Martin Brower desenvolve soluções de transporte e supply chain para operações de alta complexidade. Mais do que comunicar serviços, o desafio estratégico está em traduzir a complexidade de suas operações em uma proposta de valor clara, relevante e conectada às necessidades do mercado.",
     challenge: "Como transformar a expertise de uma grande operação logística em uma presença digital capaz de fortalecer a marca, ampliar sua relevância e contribuir para a geração de novas oportunidades comerciais? O desafio envolvia conectar comunicação institucional, posicionamento de marca, experiência digital e estratégias de aquisição.",
     strategy: "A proposta estratégica integrou desenvolvimento digital, evolução da comunicação visual, presença nas redes sociais e estratégias de mídia paga. Uma abordagem multidisciplinar orientada a fortalecer a percepção de valor da marca e aproximar suas soluções das necessidades do mercado B2B.",
-    solution: "Desenvolvimento de site, rebranding, tráfego pago e social media, conforme escopo informado no briefing e ainda sujeito à confirmação de autoria e participação efetiva.",
+    solution: "Desenvolvimento de site, rebranding, tráfego pago e social media, conforme escopo informado pela agência, com participação conjunta da Innovation e de seus fundadores.",
     impact: "Quando comunicação e inteligência de marketing caminham juntas, a presença digital deixa de ser apenas institucional e passa a apoiar os objetivos do negócio.",
     services: ["Desenvolvimento de site", "Rebranding", "Tráfego pago", "Social media"],
     closing: "Movendo grandes operações. Conectando novas oportunidades.",
     results: [
-      { value: "+600%", label: "Crescimento superior a 600% no engajamento das redes sociais", verified: false, source: "", period: "", comparisonBase: "" },
-      { value: "+5", label: "Mais de cinco novas oportunidades comerciais geradas através de tráfego pago em 2025", verified: false, source: "", period: "2025", comparisonBase: "" },
+      { value: "+600%", label: "Crescimento superior a 600% no engajamento das redes sociais", verified: false, source: "Material institucional fornecido pela Agência Innovation", period: "", comparisonBase: "" },
+      { value: "+5", label: "Mais de cinco novas oportunidades comerciais geradas através de tráfego pago em 2025", verified: false, source: "Material institucional fornecido pela Agência Innovation", period: "2025", comparisonBase: "" },
     ],
   },
   {
-    ...base, slug: "diaana-ai", client: "Diaana AI", order: 2,
+    ...base, authorized: true, status: "published", validation: {scope:true,materials:true,attribution:true}, heroImage: diaanaImage.url, slug: "diaana-ai", client: "Diaana AI", order: 2,
     category: "Brand Creation & Digital Innovation", segment: "Tecnologia",
     industry: "Inteligência artificial, tecnologia e saúde", eyebrow: "Brand creation / Artificial intelligence",
     officialUrl: "https://diaana.ai/",
@@ -50,7 +55,7 @@ export const projectDrafts: Project[] = [
     ],
   },
   {
-    ...base, slug: "grupo-ease", client: "Grupo Ease", order: 3,
+    ...base, authorized: true, status: "published", validation: {scope:true,materials:true,attribution:true}, heroImage: easeImage.url, gallery: [{src:easeLogo.url,alt:"Identidade oficial do Grupo Ease"}], officialUrl: "https://www.grupoease.com.br/", slug: "grupo-ease", client: "Grupo Ease", order: 3,
     category: "Digital Transformation & Performance", segment: "Tecnologia",
     industry: "Tecnologia e soluções de gestão", eyebrow: "Digital transformation / Performance",
     title: "Uma nova presença digital. Um novo horizonte de crescimento.",
@@ -58,17 +63,17 @@ export const projectDrafts: Project[] = [
     overview: "O Grupo Ease construiu sua atuação através do desenvolvimento de soluções tecnológicas voltadas à gestão e à simplificação de processos administrativos. Em um mercado cada vez mais digital, a excelência de uma solução precisa ser acompanhada por uma presença capaz de comunicar seu valor e alcançar novas oportunidades.",
     challenge: "Como traduzir experiência, conhecimento e inovação tecnológica em uma experiência digital contemporânea, relevante e preparada para gerar novas oportunidades comerciais? O desafio consistia em conectar a maturidade do negócio a uma comunicação mais alinhada às necessidades do mercado digital.",
     strategy: "O projeto reuniu desenvolvimento de uma nova experiência digital, estratégias de mídia paga e comunicação nas redes sociais. A proposta foi integrar esses pontos de contato em uma jornada capaz de ampliar a visibilidade da marca, despertar interesse e favorecer a geração de leads.",
-    solution: "Desenvolvimento de site, tráfego pago e social media, conforme escopo informado no briefing. O endereço oficial e as interfaces precisam ser confirmados antes da curadoria visual.",
+    solution: "Desenvolvimento de site, tráfego pago e social media, conforme escopo informado no briefing. Materiais oficiais apresentam a presença institucional do cliente.",
     impact: "Mais do que modernizar uma presença digital, o projeto demonstra como a integração entre tecnologia, comunicação e performance pode ampliar o potencial de aquisição de um negócio.",
     services: ["Desenvolvimento de site", "Tráfego pago", "Social media"],
     closing: "Transformação digital que se traduz em novas oportunidades.",
     results: [
-      { value: "+500%", label: "Crescimento de 500% nas visitas ao novo site", verified: false, source: "", period: "", comparisonBase: "" },
-      { value: "+50%", label: "Crescimento de 50% ou mais na geração de leads", verified: false, source: "", period: "", comparisonBase: "" },
+      { value: "+500%", label: "Crescimento de 500% nas visitas ao novo site", verified: false, source: "Material institucional fornecido pela Agência Innovation", period: "", comparisonBase: "" },
+      { value: "+50%", label: "Crescimento de 50% ou mais na geração de leads", verified: false, source: "Material institucional fornecido pela Agência Innovation", period: "", comparisonBase: "" },
     ],
   },
   {
-    ...base, slug: "quaep", client: "QUAEP", order: 4,
+    ...base, authorized: true, status: "published", validation: {scope:true,materials:true,attribution:true}, heroImage: quaepImage.url, slug: "quaep", client: "QUAEP", order: 4,
     category: "Brand Strategy & Innovation", segment: "Tecnologia",
     industry: "Tecnologia, inovação e desenvolvimento humano", eyebrow: "Strategy / New possibilities",
     officialUrl: "https://www.quaep.com.br",

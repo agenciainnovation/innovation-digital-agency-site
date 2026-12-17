@@ -12,3 +12,6 @@
 - Business Scan is deterministic and local, using seven equally weighted dimensions and 0/1/2 answers normalized to 0–100; never gate results on personal data. Why: scoring stays transparent and works without third-party credentials.
 - Insights editorial content is source-managed and exposed through siteData; no client-side admin or fake CMS. Why: publishing changes requires protected access rather than insecure browser permissions.
 - Only authorized published project records are reachable through case routes or listed in navigation; missing cases return the noindex not-found view. Why: unverified drafts must not be presented as public work.
+
+- Commercial access uses verified Auth users and protected user_roles; RLS guards leads, statuses, history and recipients, never client email comparisons. Why: public forms must not expose commercial data.
+- Case source files are exposed through siteData and publication helpers; public result blocks require source, period and comparison-base validation. Why: editorial drafts and supplied claims are not independent evidence.

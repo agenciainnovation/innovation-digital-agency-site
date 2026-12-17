@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      commercial_settings: {
+        Row: {
+          additional_recipients: string[]
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          additional_recipients?: string[]
+          id?: number
+        }
+        Update: {
+          additional_recipients?: string[]
+          id?: number
+        }
+        Relationships: []
+      }
+      lead_commercial_states: {
+        Row: {
+          lead_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          lead_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          lead_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_commercial_states_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "commercial_leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_commercial_states_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_interactions: {
+        Row: {
+          author_id: string
+          created_at: string
+          id: string
+          lead_id: string
+          note: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          created_at?: string
+          id?: string
+          lead_id: string
+          note: string
+        }
+        Update: {
+          author_id?: string
+          created_at?: string
+          id?: string
+          lead_id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_interactions_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "commercial_leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_interactions_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           case_origin: string | null
@@ -112,15 +202,66 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      commercial_leads: {
+        Row: {
+          case_origin: string | null
+          commercial_status: string | null
+          company: string | null
+          consent_at: string | null
+          created_at: string | null
+          email: string | null
+          id: string | null
+          investment: string | null
+          message: string | null
+          name: string | null
+          objective: string | null
+          role: string | null
+          service: string | null
+          solutions: string[] | null
+          source: string | null
+          source_page: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          website: string | null
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -247,6 +388,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

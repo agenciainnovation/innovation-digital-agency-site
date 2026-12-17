@@ -24,3 +24,8 @@ export type BriefingData = z.infer<typeof briefingSchema>;
 export const emptyContact:ContactData={name:"",company:"",email:"",whatsapp:"",service:"",message:"",lgpd:false};
 export const emptyBriefing:BriefingData={...emptyContact,solutions:[],objective:"",investment:"",role:"",website:""};
 export const createLeadPayload = (data:ContactData,source:string) => ({name:data.name,email:data.email,company:data.company||null,whatsapp:data.whatsapp||null,service:data.service||null,message:data.message,source,consent_at:new Date().toISOString()});
+
+export const createLeadAttribution = (sourcePage: string, caseOrigin: string | null) => ({
+  source_page: sourcePage.startsWith("/") && !sourcePage.startsWith("//") ? sourcePage.split(/[?#]/)[0].slice(0,255) : null,
+  case_origin: caseOrigin && /^[a-z0-9-]{1,120}$/.test(caseOrigin) ? caseOrigin : null,
+});

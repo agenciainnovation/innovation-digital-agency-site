@@ -52,7 +52,7 @@ const Privacidade = () => {
               <h2 className="text-xl font-bold text-foreground mb-3 font-display">2. Dados que coletamos</h2>
               <p>
                 Coletamos os dados que você fornece voluntariamente em nossos
-                formulários: nome, e-mail, telefone/WhatsApp, empresa e mensagem.
+                formulários: nome, e-mail, telefone/WhatsApp, empresa, mensagem e informações comerciais que você compartilha. Registramos também a página de envio e o case de origem, quando disponível.
                 Também coletamos parâmetros de campanha (UTMs) e, mediante seu
                 consentimento, dados de navegação por meio de cookies analíticos.
               </p>
@@ -113,7 +113,7 @@ const Privacidade = () => {
               </p>
             </section>
 
-            <p className="text-sm">Última atualização: outubro de 2026.</p>
+            <p className="text-sm">Última atualização: dezembro de 2026.</p>
           </div>
         </article>
       </main>
